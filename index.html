@@ -103,7 +103,7 @@
                 border-radius: 14px;
             }
             h2 {
-                font-size: 1.1rem;
+                font-size: 1.05rem;
                 margin-bottom: 0.75rem;
                 letter-spacing: 0.5px;
             }
@@ -145,7 +145,7 @@
 
     <div class="main-wrapper">
         <div class="container">
-            <h2 id="cal-title">Total Time Until Jan 6, 2027 (5:00 PM)</h2>
+            <h2 id="cal-title">Total Time Until Jan 6, 2027 5:00p</h2>
             <div class="countdown-grid">
                 <div class="time-box">
                     <div class="number" id="cal-days">00</div>
@@ -168,7 +168,7 @@
         </div>
 
         <div class="container">
-            <h2 id="work-title">Work Time Until Jan 6, 2027 (5:00 PM)</h2>
+            <h2 id="work-title">Work Time Until Jan 6, 2027 5:00p</h2>
             <div class="countdown-grid">
                 <div class="time-box">
                     <div class="number workday-number" id="work-days">00</div>
@@ -187,7 +187,7 @@
                     <div class="label">Secs</div>
                 </div>
             </div>
-            <p>8:00 AM – 5:00 PM only (9-hr days) • Excludes weekends, Dec 24, 25, 30, 31, & Jan 1</p>
+            <p>8:00a – 5:00p only (9-hr days) • Excludes weekends, Dec 24, 25, 30, 31, & Jan 1</p>
         </div>
 
         <div class="container pto-container">
@@ -249,8 +249,8 @@
             const totalDiff = targetDate - now;
 
             if (totalDiff <= 0) {
-                document.getElementById('cal-title').innerText = "January 6, 2027 (5:00 PM) Has Arrived!";
-                document.getElementById('work-title').innerText = "January 6, 2027 (5:00 PM) Has Arrived!";
+                document.getElementById('cal-title').innerText = "Jan 6, 2027 5:00p Has Arrived!";
+                document.getElementById('work-title').innerText = "Jan 6, 2027 5:00p Has Arrived!";
                 ['cal-days', 'cal-hours', 'cal-minutes', 'cal-seconds', 
                  'work-days', 'work-hours', 'work-minutes', 'work-seconds'].forEach(id => {
                     document.getElementById(id).innerText = "00";
@@ -279,7 +279,7 @@
                     const effectiveStart = now > shiftStart ? now : shiftStart;
                     const effectiveEnd = targetDate < shiftEnd ? targetDate : shiftEnd;
 
-if (effectiveEnd > effectiveStart) {
+                    if (effectiveEnd > effectiveStart) {
 workMsRemaining += (effectiveEnd - effectiveStart);
 }
 }
