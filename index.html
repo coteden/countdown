@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown to January 6, 2027</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 650px;
+            width: 100%;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.25rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .pto-container {
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .pto-label {
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        .pto-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2ecc71;
+            text-shadow: 0 0 15px rgba(46, 204, 113, 0.4);
+        }
+        h2 {
+            font-size: 1.6rem;
+            margin: 0 0 1.5rem 0;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+        }
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .time-box {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 1.25rem 0.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #00f2fe;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .workday-number {
+            color: #f1c40f;
+            text-shadow: 0 0 15px rgba(241, 196, 15, 0.4);
+        }
+        .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.7;
+        }
+        p {
+            font-size: 0.95rem;
+            opacity: 0.75;
+            margin: 0;
+        }
+        @media (max-width: 500px) {
+            .number { font-size: 2rem; }
+            .countdown-grid { gap: 0.5rem; }
+            .pto-container { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <!-- Timer 1: Standard Calendar Countdown -->
+        <div class="container">
+            <h2 id="cal-title">Total Time Until January 6, 2027</h2>
+            <div class="countdown-grid">
+                <div class="time-box">
+                    <div class="number" id="cal-days">00</div>
+                    <div class="label">Days</div>
+                </div>
+                <div class="time-box">
+                    <div class="number" id="cal-hours">00</div>
+                    <div class="label">Hours</div>
+                </div>
+                <div class="time-box">
+                    <div class="number" id="cal-minutes">00</div>
+                    <div class="label">Mins</div>
+                </div>
+                <div class="time-box">
+                    <div class="number" id="cal-seconds">00</div>
+                    <div class="label">Secs</div>
+                </div>
+            </div>
+            <p>All calendar days included</p>
+        </div>
+
+        <!-- Timer 2: Workdays Only Countdown (8 AM - 5 PM) -->
+        <div class="container">
+            <h2 id="work-title">Work Time Until January 6, 2027</h2>
+            <div class="countdown-grid">
+                <div class="time-box">
+                    <div class="number workday-number" id="work-days">00</div>
+                    <div class="label">Workdays</div>
+                </div>
+                <div class="time-box">
+                    <div class="number workday-number" id="work-hours">00</div>
+                    <div class="label">Hours</div>
+                </div>
+                <div class="time-box">
+                    <div class="number workday-number" id="work-minutes">00</div>
+                    <div class="label">Mins</div>
+                </div>
+                <div class="time-box">
+                    <div class="number workday-number" id="work-seconds">00</div>
+                    <div class="label">Secs</div>
+                </div>
+            </div>
+            <p>8:00 AM – 5:00 PM only (9-hr days) • Excludes weekends, Dec 24, 25, 29, 30, & Jan 1</p>
+        </div>
+
+        <!-- Accrued PTO Display -->
+        <div class="container pto-container">
+            <span class="pto-label">Accrued PTO</span>
+            <span class="pto-value" id="pto-total">9.86</span>
+        </div>
+    </div>
+
+    <script>
+        const targetDate = new Date(2027, 0, 6, 0, 0, 0, 0);
+
+        const WORK_START_HOUR = 8;
+        const WORK_END_HOUR = 17;
+        const MS_PER_WORKDAY = (WORK_END_HOUR - WORK_START_HOUR) * 60 * 60 * 1000;
+
+        const BASE_PTO = 9.86;
+        const WEEKLY_PTO_ADD = 3.23;
+        const FIRST_MONDAY_ACCRUAL = new Date(2026, 11, 7, 0, 0, 0, 0);
+
+        const excludedDates = new Set([
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-29",
+            "2026-12-30",
+            "2027-01-01"
+        ]);
+
+        function formatDateKey(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function isWorkday(date) {
+            const dayOfWeek = date.getDay();
+            if (dayOfWeek === 0 || dayOfWeek === 6) return false;
+            if (excludedDates.has(formatDateKey(date))) return false;
+            return true;
+        }
+
+        function updatePTO(now) {
+            let mondaysPassed = 0;
+            let cursor = new Date(FIRST_MONDAY_ACCRUAL);
+
+            while (cursor <= now) {
+                mondaysPassed++;
+                cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 7, 0, 0, 0, 0);
+            }
+
+            const currentPTO = BASE_PTO + (mondaysPassed * WEEKLY_PTO_ADD);
+            document.getElementById('pto-total').innerText = currentPTO.toFixed(2);
+        }
+
+        function updateCountdowns() {
+            const now = new Date();
+            updatePTO(now);
+
+            const totalDiff = targetDate - now;
+
+            if (totalDiff <= 0) {
+                document.getElementById('cal-title').innerText = "January 6, 2027 Has Arrived!";
+                document.getElementById('work-title').innerText = "January 6, 2027 Has Arrived!";
+                ['cal-days', 'cal-hours', 'cal-minutes', 'cal-seconds', 
+                 'work-days', 'work-hours', 'work-minutes', 'work-seconds'].forEach(id => {
+                    document.getElementById(id).innerText = "00";
+                });
+                return;
+            }
+
+            const calDays = Math.floor(totalDiff / (1000 * 60 * 60 * 24));
+            const calHours = Math.floor((totalDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const calMinutes = Math.floor((totalDiff % (1000 * 60 * 60)) / (1000 * 60));
+            const calSeconds = Math.floor((totalDiff % (1000 * 60)) / 1000);
+
+            document.getElementById('cal-days').innerText = String(calDays).padStart(2, '0');
+            document.getElementById('cal-hours').innerText = String(calHours).padStart(2, '0');
+            document.getElementById('cal-minutes').innerText = String(calMinutes).padStart(2, '0');
+            document.getElementById('cal-seconds').innerText = String(calSeconds).padStart(2, '0');
+
+            let workMsRemaining = 0;
+            let cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+
+            while (cursor < targetDate) {
+                if (isWorkday(cursor)) {
+                    const shiftStart = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate(), WORK_START_HOUR, 0, 0, 0);
+                    const shiftEnd = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate(), WORK_END_HOUR, 0, 0, 0);
+
+                    const effectiveStart = now > shiftStart ? now : shiftStart;
+                    const effectiveEnd = targetDate < shiftEnd ? targetDate : shiftEnd;
+
+                    if (effectiveEnd > effectiveStart) {
+                        workMsRemaining += (effectiveEnd - effectiveStart);
+                    }
+                }
+                cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 1, 0, 0, 0, 0);
+            }
+
+            const workDays = Math.floor(workMsRemaining / MS_PER_WORKDAY);
+            const workHours = Math.floor((workMsRemaining % MS_PER_WORKDAY) / (1000 * 60 * 60));
+            const workMinutes = Math.floor((workMsRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const workSeconds = Math.floor((workMsRemaining % (1000 * 60)) / 1000);
+
+            document.getElementById('work-days').innerText = String(workDays).padStart(2, '0');
+            document.getElementById('work-hours').innerText = String(workHours).padStart(2, '0');
+            document.getElementById('work-minutes').innerText = String(workMinutes).padStart(2, '0');
+			document.getElementById('work-seconds').innerText = String(workSeconds).padStart(2, '0');
+		}
+		updateCountdowns();
+		setInterval(updateCountdowns, 1000);
+    </script>
+
+</body>
+</html>
